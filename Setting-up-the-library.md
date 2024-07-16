@@ -34,4 +34,5 @@ GEPG_CODE=GepgCode
 SP_CODE=SPCode
 API_URL=https://uat1.gepg.go.tz
 ```
-eGA will provide you with almost all of these configurations except maybe KEYSTORE_TYPE which should be PKCS12 and SIGNATURE_ALGORITHM which must be set to SHA1withRSA
+eGA will provide you with almost all of these configurations except maybe 
+`KEYSTORE_TYPE` which should be `PKCS12` and `SIGNATURE_ALGORITHM` which must be set to `SHA1withRSA`
