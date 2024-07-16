@@ -122,4 +122,33 @@ GepgBillSubRespAck gepgBillSubRespAck = new GepgBillSubRespAck();
 }
 ```
 
+## Receiving Payment Notifications
+
+**This is the callback url you will provide to GePG so that they can send payment notifications to your system, again, we are using Springboot Rest API**
+
+```
+@PostMapping(value = "/submit-payment-notifications")
+@Transactional
+public String receivePaymentNotifications(@RequestBody String xml) throws Exception {
+    return billService.receiveControlNumber(xml);
+}
+```
+
+**The service method that will handle the request from the rest API**
+
+```
+@Override
+public String receivePaymentNotifications(String responseXml) throws Exception {
+    GepgApiClient gepgApiClient = new GepgApiClient();
+
+    // convert this into an a readable java object
+    GepgPmtSpInfo gepgPaymentSpInfo = gepgApiClient.receivePaymentNotification(responseXml);
+
+    // do something with the payment info
+    // eg. update payment/bill
+
+    // return the acknowledgement
+    return gepgApiClient.generateResponseAck(new GepgPmtSpInfoAck());
+}
+```
 
