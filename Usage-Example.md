@@ -68,7 +68,7 @@ public void submitBill() throws Exception {
 ```
 ## Control Number Reuse
 
-**For Control Number Reuse** (we use the same dtos as the bill submission request above with the only difference that, the `GepgBillTrxInf` Dto has an extra parameter `payCntrNum`, which you can just set using the `setPayCntrNum(String controlNumber)` method everything else stays the same)
+**For Control Number Reuse** (we use the same dtos as the bill submission request above with the only difference being that,the `GepgBillTrxInf` Dto has an extra field `payCntrNum`, which you can just set using the `setPayCntrNum(String controlNumber)` method everything else stays the same)
 
 ```
     private static GepgBillControlNoReuse createBillControlNoReuse() {
@@ -89,6 +89,37 @@ public void submitBill() throws Exception {
 
         return new GepgBillControlNoReuse(billHdr, billTrxInf);
     }
+```
+
+## Receiving Control Number
+
+**This is the callback url you will provide to GePG so that they can send control numbers to your system, here we are using Springboot Rest API**
+
+```
+@PostMapping(value = "/submit-control-numbers")
+@Transactional
+public String postGepgBillSubResps(@RequestBody String xml) throws Exception {
+    return billService.receiveControlNumber(xml);
+}
+```
+
+**The service method that will handle the request**
+
+```
+@Override
+public String receiveControlNumber(String gepgBillSubReqRespXml) throws Exception {
+    // instantiate the api client
+    GepgApiClient gepgApiClient = new GepgApiClient();
+
+    // convert the xml string into a readable java object
+    GepgBillSubResp gepgBillSubResp = gepgApiClient.receiveControlNumber(gepgBillSubReqRespXml);
+
+    // probably use this data to update control number and message to bill
+
+GepgBillSubRespAck gepgBillSubRespAck = new GepgBillSubRespAck();
+    // respond by returning the signed response the ack xml
+    return gepgApiClient.generateResponseAck(gepgBillSubRespAck);
+}
 ```
 
 
