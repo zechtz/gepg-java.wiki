@@ -1,6 +1,6 @@
 This library exposes all possible requests and responses to and from GePG.
 
-#### For Billing
+## For Billing
 
 **Requests**(`com.watabelabs.gepg.mappers.bill.requests`)
 
@@ -22,7 +22,7 @@ This library exposes all possible requests and responses to and from GePG.
 -   `GepgBillSubResAck`
 -   `GepgBillSubRespAck`
 
-#### For Payments
+## For Payments
 
 **Requests**(`com.watabelabs.gepg.mappers.payment.requests`)
 
@@ -34,7 +34,7 @@ This library exposes all possible requests and responses to and from GePG.
 -   `GepgOlPmtNtfSpInfoAck`
 -   `GepgPmtSpInfoAck`
 
-#### For Reconciliation
+## For Reconciliation
 
 **Requests**(`com.watabelabs.gepg.mappers.reconciliation.requests`)
 
